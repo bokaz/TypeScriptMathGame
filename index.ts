@@ -76,7 +76,7 @@ process.exit();
 console.log(`Correct! Time taken: ${timeTaken} seconds`);
 
 correctAnswers++;
-
+currentPlayer = !currentPlayer;
 }
 
 console.log("Congratulations! You answered all 10 questions correctly!");
@@ -146,17 +146,19 @@ rl.close();
 
 }
 
+async function start(): Promise<void> {
+    while(true){
+        const game: string = await askQuestion("If You Want To Play Alone Press 1 Else Press 2 ");
 
-while(true){
-    const game: string = await askQuestion("If You Want To Play Alone Press 1 Else Press 2 ");
-
-    if (game === "1") {
-        startGameOne();
-    } 
-    else if (game === "2") {
-        startGameTwo();
-    }
-    else {
-        console.log("Invalid input! Please enter 1 or 2.");
+        if (game === "1") {
+            startGameOne();
+        } 
+        else if (game === "2") {
+            startGameTwo();
+        }
+        else {
+            console.log("Invalid input! Please enter 1 or 2.");
+        }
     }
 }
+start();

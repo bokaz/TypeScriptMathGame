@@ -52,7 +52,7 @@ function askQuestion(question) {
         rl.question(question, resolve);
     });
 }
-function startGame() {
+function startGameTwo() {
     return __awaiter(this, void 0, void 0, function* () {
         let user1 = yield askQuestion("P1: what is your name?");
         let user2 = yield askQuestion("P2: what is your name?");
@@ -101,9 +101,65 @@ function startGame() {
             }
             console.log(`Correct! Time taken: ${timeTaken} seconds`);
             correctAnswers++;
+            currentPlayer = !currentPlayer;
         }
         console.log("Congratulations! You answered all 10 questions correctly!");
         rl.close();
     });
 }
-startGame();
+function startGameOne() {
+    return __awaiter(this, void 0, void 0, function* () {
+        let correctAnswers = 0;
+        while (correctAnswers < 10) {
+            let num1 = Math.floor(Math.random() * 20) + 1;
+            let num2 = Math.floor(Math.random() * 20) + 1;
+            let operation = Math.random() < 0.5 ? "+" : "*";
+            let correct;
+            if (operation === "+") {
+                correct = num1 + num2;
+            }
+            else {
+                correct = num1 * num2;
+            }
+            console.log(`What is ${num1} ${operation} ${num2} ?`);
+            let start = Date.now();
+            let answer = yield Promise.race([
+                askQuestion("Your answer: "),
+                new Promise((resolve) => setTimeout(() => resolve("TIMEOUT"), 30000))
+            ]);
+            let end = Date.now();
+            let timeTaken = (end - start) / 1000;
+            if (answer === "TIMEOUT") {
+                console.log("Time is up!");
+                console.log(`You answered ${correctAnswers} questions correctly`);
+                process.exit();
+            }
+            if (Number(answer) !== correct) {
+                console.log("Wrong answer!");
+                console.log(`You answered ${correctAnswers} questions correctly`);
+                process.exit();
+            }
+            console.log(`Correct! Time taken: ${timeTaken} seconds`);
+            correctAnswers++;
+        }
+        console.log("Congratulations! You answered all 10 questions correctly!");
+        rl.close();
+    });
+}
+function start() {
+    return __awaiter(this, void 0, void 0, function* () {
+        while (true) {
+            const game = yield askQuestion("If You Want To Play Alone Press 1 Else Press 2 ");
+            if (game === "1") {
+                startGameOne();
+            }
+            else if (game === "2") {
+                startGameTwo();
+            }
+            else {
+                console.log("Invalid input! Please enter 1 or 2.");
+            }
+        }
+    });
+}
+start();
